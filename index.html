@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인플루마켓 - 인플루언서 공동구매 모음</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--p:#FF6B6B;--pl:#fff0f0;--pm:#ffd6d6;--t:#111;--m:#555;--s:#aaa;--b:#f0f0f0;--bg:#f7f7f7;--w:#fff;--sh:0 4px 20px rgba(0,0,0,.07);--shh:0 8px 32px rgba(255,107,107,.18);}
+body{font-family:"Noto Sans KR",sans-serif;background:var(--bg);color:var(--t);}
+nav{background:var(--w);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.04);}
+.ni{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:15px 24px;gap:12px;}
+.logo{font-size:22px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.logo span{color:var(--p);}
+.nl{display:flex;gap:14px;list-style:none;font-size:13px;color:var(--m);overflow-x:auto;scrollbar-width:none;}
+.nl::-webkit-scrollbar{display:none;}
+.nl li{cursor:pointer;transition:color .2s;white-space:nowrap;}
+.nl li:hover,.nl li.active{color:var(--p);font-weight:600;}
+.nr{display:flex;gap:8px;align-items:center;flex-shrink:0;}
+.bo{border:1.5px solid var(--b);background:none;color:var(--m);padding:7px 16px;border-radius:50px;font-size:13px;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;}
+.bo:hover{border-color:var(--p);color:var(--p);}
+.bp{background:var(--p);color:#fff;border:none;padding:8px 18px;border-radius:50px;font-size:13px;cursor:pointer;font-weight:700;font-family:inherit;white-space:nowrap;}
+.lb{display:flex;align-items:center;gap:4px;border:1.5px solid var(--b);background:none;color:var(--m);padding:6px 13px;border-radius:50px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap;}
+.lb:hover{border-color:var(--p);color:var(--p);}
+.lb.en{background:var(--p);color:#fff;border-color:var(--p);}
+.hero{background:var(--w);padding:56px 24px 40px;text-align:center;border-bottom:1px solid var(--b);}
+.hbadge{display:inline-block;background:var(--pl);color:var(--p);font-size:12px;font-weight:700;padding:5px 14px;border-radius:50px;margin-bottom:16px;}
+.hero h1{font-size:36px;font-weight:800;line-height:1.25;letter-spacing:-1px;margin-bottom:10px;}
+.hero h1 em{color:var(--p);font-style:normal;}
+.hero p{font-size:14px;color:var(--s);margin-bottom:28px;line-height:1.7;}
+.sbox{display:flex;align-items:center;max-width:540px;margin:0 auto 18px;background:#f5f5f5;border-radius:50px;padding:13px 20px;gap:10px;border:2px solid transparent;transition:all .25s;}
+.sbox:focus-within{border-color:var(--p);background:var(--w);box-shadow:0 0 0 4px rgba(255,107,107,.09);}
+.sbox input{border:none;background:transparent;flex:1;font-size:15px;outline:none;font-family:inherit;color:var(--t);}
+.sbox input::placeholder{color:var(--s);}
+.sbox button{background:var(--p);color:#fff;border:none;border-radius:50px;padding:9px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.ctags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.tag{background:var(--w);border:1.5px solid var(--b);border-radius:50px;padding:7px 16px;font-size:13px;color:var(--m);cursor:pointer;transition:all .2s;font-weight:500;}
+.tag:hover{border-color:var(--p);color:var(--p);}
+.tag.active{background:var(--p);color:#fff;border-color:var(--p);font-weight:700;}
+.ra{max-width:1100px;margin:0 auto;padding:32px 24px 0;display:none;}
+.ra.visible{display:block;}
+.rh{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.rk{font-size:18px;font-weight:800;}
+.rk em{color:var(--p);font-style:normal;}
+.rcnt{font-size:13px;color:var(--s);background:#f0f0f0;padding:4px 12px;border-radius:50px;}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:40px;}
+.rcard{background:var(--w);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--b);cursor:pointer;transition:all .2s;}
+.rcard:hover{box-shadow:var(--shh);transform:translateY(-2px);}
+.remoji{width:50px;height:50px;border-radius:12px;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.rname{font-size:14px;font-weight:700;margin-bottom:3px;}
+.rby{font-size:12px;color:var(--s);margin-bottom:5px;}
+.rprice{font-size:15px;font-weight:800;color:var(--p);}
+.rdisc{font-size:11px;color:var(--s);font-weight:400;margin-left:4px;}
+
+/* ===== 인플루언서 섹션 ===== */
+.infsec{max-width:1100px;margin:32px auto 0;background:var(--w);border-radius:24px;overflow:hidden;box-shadow:var(--sh);padding-bottom:8px;}
+.infsh{display:flex;align-items:center;justify-content:space-between;padding:28px 28px 0;}
+.infst{font-size:19px;font-weight:800;}
+.infst span{color:var(--p);}
+.seeall{font-size:13px;color:var(--s);cursor:pointer;white-space:nowrap;}
+.seeall:hover{color:var(--p);}
+.ifttabs{display:flex;gap:8px;padding:16px 28px 0;overflow-x:auto;scrollbar-width:none;}
+.ifttabs::-webkit-scrollbar{display:none;}
+.itab{flex-shrink:0;background:#f5f5f5;border:none;border-radius:50px;padding:7px 15px;font-size:12px;color:var(--m);cursor:pointer;font-family:inherit;font-weight:500;transition:all .2s;}
+.itab.active{background:var(--p);color:#fff;font-weight:700;}
+.infwrap{position:relative;margin-top:18px;}
+.infscroll{display:flex;gap:16px;overflow-x:auto;padding:4px 28px 24px;scrollbar-width:none;scroll-behavior:smooth;}
+.infscroll::-webkit-scrollbar{display:none;}
+.sarr{position:absolute;top:42%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--w);border:1.5px solid var(--b);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12);transition:all .2s;}
+.sarr:hover{border-color:var(--p);color:var(--p);}
+.al{left:4px;}.ar{right:4px;}
+
+/* ===== 인플루언서 카드 (Instagram style) ===== */
+.icard{flex-shrink:0;width:210px;background:var(--w);border-radius:20px;border:1.5px solid var(--b);overflow:hidden;cursor:pointer;transition:all .25s;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.icard:hover{box-shadow:0 10px 32px rgba(255,107,107,.2);transform:translateY(-5px);border-color:var(--pm);}
+.hotbadge{position:absolute;top:8px;right:8px;z-index:6;font-size:9px;font-weight:800;padding:3px 9px;border-radius:50px;background:var(--p);color:#fff;box-shadow:0 2px 6px rgba(255,107,107,.5);}
+
+/* 썸네일 2x2 그리드 */
+.tgrid{width:100%;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#ddd;overflow:hidden;}
+.tgrid.single{grid-template-columns:1fr;grid-template-rows:1fr;}
+.tcell{position:relative;width:100%;height:100%;overflow:hidden;}
+.timg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
+.icard:hover .timg{transform:scale(1.06);}
+.tph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+.tph .big{font-size:40px;}
+.tph .lbl{font-size:10px;font-weight:700;opacity:.6;}
+/* 유튜브 play 오버레이 (첫 번째 칸만) */
+.ytplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:rgba(255,0,0,.82);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;opacity:0;transition:opacity .2s;pointer-events:none;}
+.tcell:hover .ytplay{opacity:1;}
+
+/* 프로필 */
+.iprof{display:flex;align-items:center;gap:9px;padding:11px 12px 4px;}
+.iavatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 0 2.5px var(--w),0 0 0 4px var(--p);overflow:hidden;background:linear-gradient(135deg,var(--p),#ff8e53);}
+.iavatar img{width:100%;height:100%;object-fit:cover;}
+.ipinfo{flex:1;min-width:0;}
+.iname{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ifollow{font-size:11px;color:var(--p);font-weight:700;margin-top:1px;}
+.ibody{padding:2px 12px 12px;}
+.idesc{font-size:11px;color:var(--s);margin-bottom:8px;line-height:1.45;}
+.isns{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;}
+.snsbtn{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:4px 8px;border-radius:50px;border:none;cursor:pointer;font-family:inherit;text-decoration:none;transition:opacity .2s;line-height:1;}
+.snsbtn:hover{opacity:.8;}
+.si{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366);color:#fff;}
+.sy{background:#FF0000;color:#fff;}
+.sbl{background:#03C75A;color:#fff;}
+.imktbtn{display:block;width:100%;background:var(--p);color:#fff;border:none;border-radius:50px;padding:8px 0;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .2s;}
+.imktbtn:hover{opacity:.88;}
+
+/* ===== 공구 섹션 ===== */
+.gsec{max-width:1100px;margin:0 auto;padding:36px 0 48px;}
+.gsh{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.gtit{font-size:19px;font-weight:800;}
+.gtit span{color:var(--p);}
+.ggrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.gcard{background:var(--w);border-radius:20px;overflow:hidden;border:1.5px solid var(--b);box-shadow:var(--sh);transition:all .25s;cursor:pointer;}
+.gcard:hover{box-shadow:var(--shh);transform:translateY(-3px);}
+.slider{position:relative;width:100%;padding-bottom:72%;overflow:hidden;}
+.sinner{position:absolute;top:0;left:0;display:flex;width:100%;height:100%;transition:transform .35s ease;}
+.simg{flex-shrink:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px;}
+.bg1{background:linear-gradient(135deg,#fff0f0,#ffd6d6);}
+.bg2{background:linear-gradient(135deg,#f0f7ff,#d6e8ff);}
+.bg3{background:linear-gradient(135deg,#f0fff4,#c6f6d5);}
+.bg4{background:linear-gradient(135deg,#fffbf0,#ffecd6);}
+.sdots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:5;}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:all .2s;cursor:pointer;}
+.dot.active{background:#fff;width:16px;border-radius:3px;}
+.sbtn{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.88);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+.sbtn.l{left:10px;}.sbtn.r{right:10px;}
+.scnt{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.42);color:#fff;font-size:11px;padding:3px 9px;border-radius:50px;font-weight:600;z-index:5;}
+.cbody{padding:16px 18px 18px;}
+.cprof{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--b);}
+.cav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ffe0e0,#ffd6cc);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cin{font-size:13px;font-weight:700;}
+.ccat{font-size:11px;color:var(--s);}
+.cfw{font-size:11px;color:var(--s);margin-left:auto;text-align:right;flex-shrink:0;}
+.cfw strong{color:var(--p);display:block;font-size:13px;font-weight:800;}
+.cpname{font-size:14px;font-weight:700;margin-bottom:4px;line-height:1.4;}
+.cpdesc{font-size:12px;color:var(--m);margin-bottom:12px;line-height:1.55;}
+.cmeta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.cpw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.cprice{font-size:16px;font-weight:800;color:var(--p);}
+.corig{font-size:12px;color:var(--s);text-decoration:line-through;}
+.cdisc{background:var(--p);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;}
+.cdday{display:flex;align-items:center;gap:5px;background:var(--pl);border-radius:50px;padding:5px 12px;}
+.cdt{font-size:11px;color:var(--s);}
+.cdv{font-size:13px;font-weight:800;color:var(--p);}
+.cdv.urgent{color:#e53e3e;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+.ccta{display:block;width:100%;background:var(--p);color:#fff;border:none;border-radius:50px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .2s;}
+.ccta:hover{opacity:.88;}
+footer{background:var(--w);border-top:1px solid var(--b);padding:36px 24px;text-align:center;color:var(--s);font-size:13px;line-height:2.2;}
+footer strong{color:var(--t);font-size:15px;}
+@media(max-width:720px){
+  .hero h1{font-size:26px;}
+  .nl{display:none;}
+  .ggrid{grid-template-columns:1fr;}
+  .icard{width:175px;}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="ni">
+  <div class="logo" onclick="goHome()">인플루<span>마켓</span></div>
+  <ul class="nl">
+    <li onclick="goHome()" data-ko="홈" data-en="Home">홈</li>
+    <li onclick="filterNav('뷰티',this)" data-ko="🌸 뷰티" data-en="🌸 Beauty">🌸 뷰티</li>
+    <li onclick="filterNav('패션',this)" data-ko="👗 패션" data-en="👗 Fashion">👗 패션</li>
+    <li onclick="filterNav('식품',this)" data-ko="🍎 식품" data-en="🍎 Food">🍎 식품</li>
+    <li onclick="filterNav('건강',this)" data-ko="💪 건강" data-en="💪 Health">💪 건강</li>
+    <li onclick="filterNav('육아',this)" data-ko="🍼 육아" data-en="🍼 Parenting">🍼 육아</li>
+    <li onclick="filterNav('홈리빙',this)" data-ko="🏠 홈리빙" data-en="🏠 Home">🏠 홈리빙</li>
+    <li onclick="filterNav('반려동물',this)" data-ko="🐾 반려동물" data-en="🐾 Pets">🐾 반려동물</li>
+  </ul>
+  <div class="nr">
+    <button class="lb" id="langBtn" onclick="toggleLang()">🌐 EN</button>
+    <button class="bo" id="loginBtn">로그인</button>
+    <button class="bp" id="registerBtn">인플루언서 등록</button>
+  </div>
+</div>
+</nav>
+
+<section class="hero">
+  <div class="hbadge" id="heroBadge">🛍️ 인플루언서 공동구매 모음</div>
+  <h1 id="heroTitle">원하는 공구템을<br><em>바로 찾아보세요</em></h1>
+  <p id="heroDesc">좋아하는 인플루언서의 공동구매 상품을 한눈에 확인하고<br>놓치지 않고 참여해보세요!</p>
+  <div class="sbox">
+    <span>🔍</span>
+    <input id="searchInput" type="text" placeholder="예) 이사배, 단백질 쉐이크, 선크림..." onkeydown="if(event.key==='Enter')doSearch()"/>
+    <button onclick="doSearch()" id="searchBtn">검색하기</button>
+  </div>
+  <div class="ctags" id="heroTags">
+    <span class="tag active" onclick="setTag(this)">전체</span>
+    <span class="tag" onclick="setTag(this)">🌸 뷰티</span>
+    <span class="tag" onclick="setTag(this)">👗 패션</span>
+    <span class="tag" onclick="setTag(this)">🍎 식품</span>
+    <span class="tag" onclick="setTag(this)">💪 건강</span>
+    <span class="tag" onclick="setTag(this)">🍼 육아</span>
+    <span class="tag" onclick="setTag(this)">🏠 홈리빙</span>
+    <span class="tag" onclick="setTag(this)">🐾 반려동물</span>
+  </div>
+</section>
+
+<div class="ra" id="resultArea">
+  <div class="rh"><div class="rk" id="resultKw"></div><div class="rcnt" id="resultCnt"></div></div>
+  <div class="rgrid" id="resultGrid"></div>
+</div>
+
+<div style="max-width:1100px;margin:32px auto 0;">
+<div class="infsec">
+  <div class="infsh">
+    <div class="infst">⭐ <span id="infLabel">인플루언서 둘러보기</span></div>
+    <div class="seeall" id="infSeeAll">전체보기 →</div>
+  </div>
+  <div class="ifttabs">
+    <button class="itab active" onclick="filterTab('전체',this)" data-ko="전체" data-en="All">전체</button>
+    <button class="itab" onclick="filterTab('뷰티',this)" data-ko="🌸 뷰티" data-en="🌸 Beauty">🌸 뷰티</button>
+    <button class="itab" onclick="filterTab('패션',this)" data-ko="👗 패션" data-en="👗 Fashion">👗 패션</button>
+    <button class="itab" onclick="filterTab('식품',this)" data-ko="🍎 식품" data-en="🍎 Food">🍎 식품</button>
+    <button class="itab" onclick="filterTab('건강',this)" data-ko="💪 건강" data-en="💪 Health">💪 건강</button>
+    <button class="itab" onclick="filterTab('육아',this)" data-ko="🍼 육아" data-en="🍼 Parenting">🍼 육아</button>
+    <button class="itab" onclick="filterTab('홈리빙',this)" data-ko="🏠 홈리빙" data-en="🏠 Home">🏠 홈리빙</button>
+    <button class="itab" onclick="filterTab('반려동물',this)" data-ko="🐾 반려동물" data-en="🐾 Pets">🐾 반려동물</button>
+  </div>
+  <div class="infwrap">
+    <button class="sarr al" onclick="scrollInf(-1)">&#8249;</button>
+    <div class="infscroll" id="infScroll"></div>
+    <button class="sarr ar" onclick="scrollInf(1)">&#8250;</button>
+  </div>
+</div>
+</div>
+
+<div class="gsec">
+  <div class="gsh">
+    <div class="gtit">🔥 <span id="gongguLabel">지금 진행 중인 공구</span></div>
+    <div class="seeall" id="gongguSeeAll">전체보기 →</div>
+  </div>
+  <div class="ggrid" id="gongguGrid"></div>
+</div>
+
+<footer>
+  <strong>인플루마켓 &middot; InfluMarket</strong><br>
+  <span id="footerDesc">인플루언서 공동구매 모음 플랫폼</span><br>
+  <span id="footerLinks">문의 &middot; 인플루언서 등록 &middot; 이용약관 &middot; 개인정보처리방침</span><br>
+  &copy; 2025 InfluMarket. All rights reserved.
+</footer>
+
+<script>
+var lang='ko';
+
+/*
+  유튜브 썸네일 무료 URL (API 키 불필요):
+  https://img.youtube.com/vi/{영상ID}/mqdefault.jpg
+  영상 ID = 유튜브 주소에서 v= 뒤의 값
+*/
+var INF=[
+  {id:1,name:'이사배',nameEn:'RISABAE',emoji:'💄',cat:'뷰티',catEn:'Beauty',
+   desc:'메이크업 아티스트 · 뷰티',descEn:'MUA · Beauty Creator',
+   followers:'263만',followersEn:'2.63M',hot:true,
+   ytVids:['J8yiHiDc2vc','_b-5YlEcXH4','GFnua5TNRaI','1mgQ1q_YKJA'],
+   sns:[{t:'youtube',u:'https://www.youtube.com/@risabae'},{t:'insta',u:'https://www.instagram.com/risabae_art'}]},
+
+  {id:2,name:'라뮤끄',nameEn:'LAMUQE',emoji:'🌷',cat:'뷰티',catEn:'Beauty',
+   desc:'스킨케어 · 데일리 뷰티',descEn:'Skincare · Daily Beauty',
+   followers:'89만',followersEn:'890K',hot:true,
+   ytVids:[],
+   sns:[{t:'insta',u:'https://www.instagram.com/lamuqe'},{t:'youtube',u:'https://www.youtube.com/@lamuqe'}]},
+
+  {id:3,name:'한현민',nameEn:'Han Hyunmin',emoji:'✨',cat:'뷰티',catEn:'Beauty',
+   desc:'남성 뷰티 · 그루밍',descEn:'Men Beauty · Grooming',
+   followers:'110만',followersEn:'1.1M',hot:false,
+   ytVids:[],
+   sns:[{t:'insta',u:'https://www.instagram.com/han_hyunmin'},{t:'youtube',u:'https://www.youtube.com/@hanhyunmin'}]},
+
+  {id:4,name:'보겸',nameEn:'Bokyem',emoji:'👗',cat:'패션',catEn:'Fashion',
+   desc:'데일리룩 · 트렌드 패션',descEn:'Daily Look · Trend Fashion',
+   followers:'450만',followersEn:'4.5M',hot:true,
+   ytVids:['YL0-Pl4JKQQ','QoNbsVOa3-Q','u2yDdHpW6Fo','R9p3mN0vJHc'],
+   sns:[{t:'youtube',u:'https://www.youtube.com/@bokyem'},{t:'insta',u:'https://www.instagram.com/bokyem_tv'}]},
+
+  {id:5,name:'에이프릴스킨',nameEn:'April Skin',emoji:'🧥',cat:'패션',catEn:'Fashion',
+   desc:'스트릿 · 캐주얼 패션',descEn:'Street · Casual Fashion',
+   followers:'62만',followersEn:'620K',hot:false,
+   ytVids:[],
+   sns:[{t:'insta',u:'https://www.instagram.com/aprilskin_official'}]},
+
+  {id:6,name:'승우아빠',nameEn:'Seungwoo Dad',emoji:'🍳',cat:'식품',catEn:'Food',
+   desc:'홈쿡 · 레시피',descEn:'Home Cook · Recipe',
+   followers:'150만',followersEn:'1.5M',hot:true,
+   ytVids:['f2VbRyAVDEk','kbhJHfuYMqs','X1T0hTrT1TU','yEj7I6mzLZg'],
+   sns:[{t:'youtube',u:'https://www.youtube.com/@seungwoodad'},{t:'insta',u:'https://www.instagram.com/seungwoodad'}]},
+
+  {id:7,name:'쿠킹하루',nameEn:'Cooking Haru',emoji:'🥘',cat:'식품',catEn:'Food',
+   desc:'간편요리 · 밀키트',descEn:'Easy Cooking · Meal Kit',
+   followers:'75만',followersEn:'750K',hot:false,
+   ytVids:[],
+   sns:[{t:'youtube',u:'https://www.youtube.com/@cookingharu'},{t:'blog',u:'https://blog.naver.com/cookingharu'}]},
+
+  {id:8,name:'정욱재',nameEn:'Jung Wookjae',emoji:'💪',cat:'건강',catEn:'Health',
+   desc:'헬스 · 다이어트 전문',descEn:'Fitness · Diet Expert',
+   followers:'105만',followersEn:'1.05M',hot:true,
+   ytVids:[],
+   sns:[{t:'youtube',u:'https://www.youtube.com/@wookjae'},{t:'insta',u:'https://www.instagram.com/wookjae_fit'}]},
+
+  {id:9,name:'닥터자까',nameEn:'Dr. Jakka',emoji:'🩺',cat:'건강',catEn:'Health',
+   desc:'의사 · 건강 정보',descEn:'Doctor · Health Info',
+   followers:'92만',followersEn:'920K',hot:true,
+   ytVids:[],
+   sns:[{t:'youtube',u:'https://www.youtube.com/@drjakka'},{t:'insta',u:'https://www.instagram.com/drjakka'}]},
+
+  {id:10,name:'서준맘',nameEn:'Seojun Mom',emoji:'🍼',cat:'육아',catEn:'Parenting',
+   desc:'육아 · 아기용품 리뷰',descEn:'Parenting · Baby Product Review',
+   followers:'56만',followersEn:'560K',hot:false,
+   ytVids:[],
+   sns:[{t:'insta',u:'https://www.instagram.com/seojunmom'},{t:'blog',u:'https://blog.naver.com/seojunmom'}]},
+
+  {id:11,name:'오마이베이비',nameEn:'Oh My Baby',emoji:'👶',cat:'육아',catEn:'Parenting',
+   desc:'신생아 · 육아 정보',descEn:'Newborn · Parenting Tips',
+   followers:'38만',followersEn:'380K',hot:false,
+   ytVids:[],
+   sns:[{t:'youtube',u:'https://www.youtube.com/@ohmybabykr'},{t:'insta',u:'https://www.instagram.com/ohmybaby_kr'}]},
+
+  {id:12,name:'하우스티스트',nameEn:'Housetist',emoji:'🏠',cat:'홈리빙',catEn:'Home',
+   desc:'인테리어 · 홈스타일링',descEn:'Interior · Home Styling',
+   followers:'83만',followersEn:'830K',hot:true,
+   ytVids:[],
+   sns:[{t:'youtube',u:'https://www.youtube.com/@housetist'},{t:'insta',u:'https://www.instagram.com/housetist'}]},
+
+  {id:13,name:'소품남',nameEn:'Sopmnam',emoji:'🪴',cat:'홈리빙',catEn:'Home',
+   desc:'소품 · 가구 · 인테리어',descEn:'Decor · Furniture · Interior',
+   followers:'47만',followersEn:'470K',hot:false,
+   ytVids:[],
+   sns:[{t:'insta',u:'https://www.instagram.com/sopmnam'},{t:'youtube',u:'https://www.youtube.com/@sopmnam'}]},
+
+  {id:14,name:'크림히어로즈',nameEn:'Cream Heroes',emoji:'🐱',cat:'반려동물',catEn:'Pets',
+   desc:'고양이 · 반려동물 일상',descEn:'Cats · Pet Daily Life',
+   followers:'910만',followersEn:'9.1M',hot:true,
+   ytVids:['1p7VmZ2hqHU','t4ZW2fIKjQo','Q1kpJiVHYvo','M5zT1yGnbFo'],
+   sns:[{t:'youtube',u:'https://www.youtube.com/@creamheroes'},{t:'insta',u:'https://www.instagram.com/cream_heroesvlog'}]},
+
+  {id:15,name:'댕댕이육아일기',nameEn:'Puppy Diary',emoji:'🐶',cat:'반려동물',catEn:'Pets',
+   desc:'강아지 · 반려견 케어',descEn:'Dog · Pet Care',
+   followers:'43만',followersEn:'430K',hot:false,
+   ytVids:[],
+   sns:[{t:'insta',u:'https://www.instagram.com/puppy_diary_kr'},{t:'blog',u:'https://blog.naver.com/puppydiary'}]}
+];
+
+var GONGGU=[
+  {id:0,inm:'이사배',inmEn:'RISABAE',ie:'💄',ic:'뷰티',icEn:'Beauty',fw:'263만',fwEn:'2.63M',
+   pn:'이사배 X 클리오 쿠션 파운데이션',pnEn:'RISABAE X CLIO Cushion Foundation',
+   pd:'이사배 아티스트가 직접 기획. 커버력+보습력 동시에! 단독 공구가.',pdEn:'Designed by RISABAE. Full coverage and hydration. Exclusive deal!',
+   imgs:[{e:'💄',b:'bg1'},{e:'✨',b:'bg2'},{e:'🌸',b:'bg3'}],
+   price:'32,000원',priceEn:'$24',orig:'45,000원',origEn:'$34',disc:'29%',dday:4},
+  {id:1,inm:'승우아빠',inmEn:'Seungwoo Dad',ie:'🍳',ic:'식품',icEn:'Food',fw:'150만',fwEn:'1.5M',
+   pn:'승우아빠 추천 프리미엄 밀키트 5종',pnEn:'Seungwoo Dad Premium Meal Kit x5',
+   pd:'방송에서 직접 소개한 5가지 밀키트. 간편하고 맛있는 홈쿡 완성!',pdEn:'5 meal kits featured on his channel. Easy and delicious!',
+   imgs:[{e:'🍳',b:'bg4'},{e:'🥘',b:'bg3'},{e:'🥗',b:'bg2'}],
+   price:'39,900원',priceEn:'$30',orig:'65,000원',origEn:'$49',disc:'39%',dday:2},
+  {id:2,inm:'정욱재',inmEn:'Jung Wookjae',ie:'💪',ic:'건강',icEn:'Health',fw:'105만',fwEn:'1.05M',
+   pn:'정욱재 추천 단백질 쉐이크 2kg',pnEn:'Jung Wookjae Protein Shake 2kg',
+   pd:'정욱재가 직접 먹는 단백질. 맛, 품질, 가격 모두 검증. 초코/바닐라 선택!',pdEn:'The exact protein Wookjae uses. Verified quality. Choco or Vanilla!',
+   imgs:[{e:'💪',b:'bg3'},{e:'🥤',b:'bg1'},{e:'🏋️',b:'bg4'}],
+   price:'48,000원',priceEn:'$36',orig:'72,000원',origEn:'$54',disc:'33%',dday:1},
+  {id:3,inm:'라뮤끄',inmEn:'LAMUQE',ie:'🌷',ic:'뷰티',icEn:'Beauty',fw:'89만',fwEn:'890K',
+   pn:'라뮤끄 추천 히알루론산 앰플 세트',pnEn:'LAMUQE Hyaluronic Acid Ampoule Set',
+   pd:'라뮤끄가 6개월 사용 후 직접 추천. 수분+탄력 동시 케어, 민감성 피부 OK!',pdEn:'Recommended after 6 months of use. Hydration and elasticity. Sensitive skin safe!',
+   imgs:[{e:'💧',b:'bg2'},{e:'🌷',b:'bg1'},{e:'🌿',b:'bg3'}],
+   price:'26,000원',priceEn:'$20',orig:'42,000원',origEn:'$32',disc:'38%',dday:6},
+  {id:4,inm:'크림히어로즈',inmEn:'Cream Heroes',ie:'🐱',ic:'반려동물',icEn:'Pets',fw:'910만',fwEn:'9.1M',
+   pn:'크림히어로즈 고양이 간식 세트',pnEn:'Cream Heroes Cat Treat Set',
+   pd:'크림이와 친구들이 먹는 그 간식! 영양 검증 완료, 기호성 최고.',pdEn:'The exact treats the Cream Heroes cats eat! Nutritionally verified.',
+   imgs:[{e:'🐱',b:'bg4'},{e:'🦴',b:'bg3'},{e:'💝',b:'bg1'}],
+   price:'19,500원',priceEn:'$15',orig:'32,000원',origEn:'$24',disc:'39%',dday:10},
+  {id:5,inm:'하우스티스트',inmEn:'Housetist',ie:'🏠',ic:'홈리빙',icEn:'Home',fw:'83만',fwEn:'830K',
+   pn:'하우스티스트 추천 무드등 조명 세트',pnEn:'Housetist Mood Light Set',
+   pd:'인테리어 전문가가 직접 큐레이션. 분위기 있는 공간 완성!',pdEn:'Curated by an interior expert. Transform your space!',
+   imgs:[{e:'🏠',b:'bg2'},{e:'💡',b:'bg4'},{e:'🪴',b:'bg3'}],
+   price:'34,000원',priceEn:'$26',orig:'55,000원',origEn:'$42',disc:'38%',dday:8}
+];
+
+var SEARCH=[
+  {name:'이사배 X 클리오 쿠션 파운데이션',nameEn:'RISABAE X CLIO Cushion Foundation',inf:'이사배',infEn:'RISABAE',e:'💄',p:'32,000원',pEn:'$24',d:'29% 할인',dEn:'29% OFF'},
+  {name:'승우아빠 추천 프리미엄 밀키트 5종',nameEn:'Seungwoo Dad Premium Meal Kit x5',inf:'승우아빠',infEn:'Seungwoo Dad',e:'🍳',p:'39,900원',pEn:'$30',d:'39% 할인',dEn:'39% OFF'},
+  {name:'정욱재 추천 단백질 쉐이크 2kg',nameEn:'Jung Wookjae Protein Shake 2kg',inf:'정욱재',infEn:'Jung Wookjae',e:'💪',p:'48,000원',pEn:'$36',d:'33% 할인',dEn:'33% OFF'},
+  {name:'라뮤끄 히알루론산 앰플 세트',nameEn:'LAMUQE Hyaluronic Acid Ampoule Set',inf:'라뮤끄',infEn:'LAMUQE',e:'💧',p:'26,000원',pEn:'$20',d:'38% 할인',dEn:'38% OFF'},
+  {name:'크림히어로즈 고양이 간식 세트',nameEn:'Cream Heroes Cat Treat Set',inf:'크림히어로즈',infEn:'Cream Heroes',e:'🐱',p:'19,500원',pEn:'$15',d:'39% 할인',dEn:'39% OFF'},
+  {name:'하우스티스트 무드등 조명 세트',nameEn:'Housetist Mood Light Set',inf:'하우스티스트',infEn:'Housetist',e:'🏠',p:'34,000원',pEn:'$26',d:'38% 할인',dEn:'38% OFF'},
+  {name:'닥터자까 추천 영양제 세트',nameEn:'Dr. Jakka Supplement Set',inf:'닥터자까',infEn:'Dr. Jakka',e:'🩺',p:'29,000원',pEn:'$22',d:'30% 할인',dEn:'30% OFF'},
+  {name:'서준맘 추천 아기 로션',nameEn:'Seojun Mom Baby Lotion',inf:'서준맘',infEn:'Seojun Mom',e:'🍼',p:'14,500원',pEn:'$11',d:'25% 할인',dEn:'25% OFF'}
+];
+
+function snsLbl(t){
+  if(lang==='en')return t==='insta'?'📸 Instagram':t==='youtube'?'▶ YouTube':'✏️ Blog';
+  return t==='insta'?'📸 인스타':t==='youtube'?'▶ 유튜브':'✏️ 블로그';
+}
+
+/* 썸네일 그리드: 유튜브 영상 ID 있으면 실제 썸네일, 없으면 이모지 */
+var gradients=['linear-gradient(135deg,#fff0f0,#ffd6d6)','linear-gradient(135deg,#f0f7ff,#d6e8ff)','linear-gradient(135deg,#f0fff4,#c6f6d5)','linear-gradient(135deg,#fffbf0,#ffecd6)','linear-gradient(135deg,#f8f0ff,#e8d6ff)'];
+function buildGrid(inf){
+  if(inf.ytVids&&inf.ytVids.length>=4){
+    var cells='';
+    for(var i=0;i<4;i++){
+      var url='https://img.youtube.com/vi/'+inf.ytVids[i]+'/mqdefault.jpg';
+      cells+='<div class="tcell">'
+        +'<img class="timg" src="'+url+'" loading="lazy" alt="영상" '
+        +'onerror="this.style.display=\'none\';this.parentNode.style.background=\'#f5f5f5\'">'
+        +(i===0?'<div class="ytplay">&#9654;</div>':'')
+        +'</div>';
+    }
+    return '<div class="tgrid">'+cells+'</div>';
+  }
+  var g=gradients[inf.id%gradients.length];
+  var catLbl=lang==='en'?inf.catEn:inf.cat;
+  return '<div class="tgrid single"><div class="tcell"><div class="tph" style="background:'+g+'"><span class="big">'+inf.emoji+'</span><span class="lbl">'+catLbl+'</span></div></div></div>';
+}
+
+function renderInf(list){
+  var isEn=lang==='en';
+  var out='';
+  for(var i=0;i<list.length;i++){
+    var inf=list[i];
+    var sns='';
+    for(var j=0;j<inf.sns.length;j++){
+      var s=inf.sns[j];
+      sns+='<a class="snsbtn s'+s.t.charAt(0)+'" href="'+s.u+'" target="_blank" onclick="event.stopPropagation()">'+snsLbl(s.t)+'</a>';
+    }
+    out+='<div class="icard" onclick="searchByInf('+inf.id+')">'
+      +(inf.hot?'<div class="hotbadge">🔥 HOT</div>':'')
+      +buildGrid(inf)
+      +'<div class="iprof">'
+        +'<div class="iavatar">'+inf.emoji+'</div>'
+        +'<div class="ipinfo">'
+          +'<div class="iname">'+(isEn?inf.nameEn:inf.name)+'</div>'
+          +'<div class="ifollow">👥 '+(isEn?inf.followersEn:inf.followers)+'</div>'
+        +'</div>'
+      +'</div>'
+      +'<div class="ibody">'
+        +'<div class="idesc">'+(isEn?inf.descEn:inf.desc)+'</div>'
+        +'<div class="isns">'+sns+'</div>'
+        +'<button class="imktbtn" onclick="event.stopPropagation();searchByInf('+inf.id+')">🛍️ '+(isEn?'View Deals':'진행 마켓 보기')+'</button>'
+      +'</div>'
+    +'</div>';
+  }
+  document.getElementById('infScroll').innerHTML=out;
+}
+
+function filterTab(cat,el){
+  document.querySelectorAll('.itab').forEach(function(t){t.classList.remove('active');});
+  el.classList.add('active');
+  var ko=el.getAttribute('data-ko');
+  renderInf(ko==='전체'?INF:INF.filter(function(x){return x.cat===ko;}));
+}
+function scrollInf(d){document.getElementById('infScroll').scrollBy({left:d*380,behavior:'smooth'});}
+
+/* 공구 렌더 */
+var SI={};
+function renderGonggu(){
+  var isEn=lang==='en';
+  var out='';
+  for(var i=0;i<GONGGU.length;i++){
+    var g=GONGGU[i];
+    SI[g.id]=0;
+    var urgent=g.dday<=1;
+    var dv=(g.dday<=0)?(isEn?'Last Day!':'오늘 마감!'):('D-'+g.dday);
+    var slides='',dots='';
+    for(var s=0;s<g.imgs.length;s++){slides+='<div class="simg '+g.imgs[s].b+'">'+g.imgs[s].e+'</div>';}
+    for(var d=0;d<g.imgs.length;d++){dots+='<span class="dot'+(d===0?' active':'')+'" onclick="goSlide('+g.id+','+d+')"></span>';}
+    out+='<div class="gcard">'
+      +'<div class="slider"><div class="sinner" id="sl'+g.id+'">'+slides+'</div>'
+      +'<button class="sbtn l" onclick="prevS(event,'+g.id+')">&#8249;</button>'
+      +'<button class="sbtn r" onclick="nextS(event,'+g.id+')">&#8250;</button>'
+      +'<div class="scnt" id="sc'+g.id+'">1 / '+g.imgs.length+'</div>'
+      +'<div class="sdots" id="sd'+g.id+'">'+dots+'</div></div>'
+      +'<div class="cbody">'
+        +'<div class="cprof">'
+          +'<div class="cav">'+g.ie+'</div>'
+          +'<div style="flex:1;min-width:0"><div class="cin">'+(isEn?g.inmEn:g.inm)+'</div><div class="ccat">'+(isEn?g.icEn:g.ic)+'</div></div>'
+          +'<div class="cfw"><strong>'+(isEn?g.fwEn:g.fw)+'</strong>'+(isEn?' followers':' 팔로워')+'</div>'
+        +'</div>'
+        +'<div class="cpname">'+(isEn?g.pnEn:g.pn)+'</div>'
+        +'<div class="cpdesc">'+(isEn?g.pdEn:g.pd)+'</div>'
+        +'<div class="cmeta">'
+          +'<div class="cpw"><span class="cprice">'+(isEn?g.priceEn:g.price)+'</span>'
+          +'<span class="corig">'+(isEn?g.origEn:g.orig)+'</span>'
+          +'<span class="cdisc">'+g.disc+' OFF</span></div>'
+          +'<div class="cdday"><span class="cdt">'+(isEn?'Ends in':'마감까지')+'</span>'
+          +'<span class="cdv'+(urgent?' urgent':'')+'">'+dv+'</span></div>'
+        +'</div>'
+        +'<button class="ccta">'+(isEn?'Join Group Buy →':'공구 참여하기 →')+'</button>'
+      +'</div></div>';
+  }
+  document.getElementById('gongguGrid').innerHTML=out;
+}
+function updSlider(id){
+  var g=GONGGU.find(function(x){return x.id===id;});
+  var idx=SI[id];
+  document.getElementById('sl'+id).style.transform='translateX(-'+(idx*100)+'%)';
+  document.getElementById('sc'+id).textContent=(idx+1)+' / '+g.imgs.length;
+  document.querySelectorAll('#sd'+id+' .dot').forEach(function(d,i){if(i===idx)d.classList.add('active');else d.classList.remove('active');});
+}
+function nextS(e,id){e.stopPropagation();var g=GONGGU.find(function(x){return x.id===id;});SI[id]=(SI[id]+1)%g.imgs.length;updSlider(id);}
+function prevS(e,id){e.stopPropagation();var g=GONGGU.find(function(x){return x.id===id;});SI[id]=(SI[id]-1+g.imgs.length)%g.imgs.length;updSlider(id);}
+function goSlide(id,idx){SI[id]=idx;updSlider(id);}
+
+/* 검색 */
+function doSearch(){
+  var q=document.getElementById('searchInput').value.trim();if(!q)return;
+  var r=SEARCH.filter(function(p){return p.name.indexOf(q)>-1||p.inf.indexOf(q)>-1||p.nameEn.toLowerCase().indexOf(q.toLowerCase())>-1||p.infEn.toLowerCase().indexOf(q.toLowerCase())>-1;});
+  showResults(q,r);
+}
+function searchByInf(id){
+  var inf=INF.find(function(x){return x.id===id;});if(!inf)return;
+  var isEn=lang==='en';
+  var dn=isEn?inf.nameEn:inf.name;
+  document.getElementById('searchInput').value=dn;
+  var r=SEARCH.filter(function(p){return p.inf===inf.name;});
+  showResults(isEn?dn+' Deals':dn+'의 공구',r);
+}
+function showResults(kw,results){
+  var isEn=lang==='en';
+  document.getElementById('resultKw').innerHTML='"<em>'+kw+'</em>" '+(isEn?'Results':'검색 결과');
+  document.getElementById('resultCnt').textContent=isEn?results.length+' results':'총 '+results.length+'개';
+  var out='';
+  if(!results.length){out='<div style="padding:40px;color:#aaa;text-align:center;grid-column:1/-1">🔍 '+(isEn?'No results found':'검색 결과가 없어요')+'</div>';}
+  else{for(var i=0;i<results.length;i++){var p=results[i];out+='<div class="rcard"><div class="remoji">'+p.e+'</div><div><div class="rname">'+(isEn?p.nameEn:p.name)+'</div><div class="rby">📌 '+(isEn?p.infEn:p.inf)+'</div><div class="rprice">'+(isEn?p.pEn:p.p)+' <span class="rdisc">'+(isEn?p.dEn:p.d)+'</span></div></div></div>';}}
+  document.getElementById('resultGrid').innerHTML=out;
+  document.getElementById('resultArea').classList.add('visible');
+  document.getElementById('resultArea').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setTag(el){document.querySelectorAll('#heroTags .tag').forEach(function(t){t.classList.remove('active');});el.classList.add('active');}
+function filterNav(cat,el){
+  document.querySelectorAll('.nl li').forEach(function(t){t.classList.remove('active');});
+  if(el)el.classList.add('active');
+  document.querySelectorAll('.itab').forEach(function(t){t.classList.remove('active');if(t.getAttribute('data-ko')===cat)t.classList.add('active');});
+  renderInf(INF.filter(function(x){return x.cat===cat;}));
+  window.scrollTo({top:document.querySelector('.infsec').offsetTop-80,behavior:'smooth'});
+}
+function goHome(){
+  document.getElementById('resultArea').classList.remove('visible');
+  document.getElementById('searchInput').value='';
+  document.querySelectorAll('.itab').forEach(function(t,i){if(i===0)t.classList.add('active');else t.classList.remove('active');});
+  renderInf(INF);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* 언어 전환 */
+function toggleLang(){
+  lang=lang==='ko'?'en':'ko';
+  var isEn=lang==='en';
+  var btn=document.getElementById('langBtn');
+  btn.textContent=isEn?'🌐 KOR':'🌐 EN';
+  if(isEn)btn.classList.add('en');else btn.classList.remove('en');
+  document.querySelector('.logo').innerHTML=isEn?'Influ<span style="color:var(--p)">Market</span>':'인플루<span style="color:var(--p)">마켓</span>';
+  document.getElementById('heroBadge').textContent=isEn?'🛍️ Influencer Group Buy Platform':'🛍️ 인플루언서 공동구매 모음';
+  document.getElementById('heroTitle').innerHTML=isEn?'Find the deals you want<br><em>right here</em>':'원하는 공구템을<br><em>바로 찾아보세요</em>';
+  document.getElementById('heroDesc').innerHTML=isEn?'Discover group buy deals from your favorite influencers.<br>Join now before they end!':'좋아하는 인플루언서의 공동구매 상품을 한눈에 확인하고<br>놓치지 않고 참여해보세요!';
+  document.getElementById('searchInput').placeholder=isEn?'e.g. RISABAE, protein shake, sunscreen...':'예) 이사배, 단백질 쉐이크, 선크림...';
+  document.getElementById('searchBtn').textContent=isEn?'Search':'검색하기';
+  document.getElementById('loginBtn').textContent=isEn?'Login':'로그인';
+  document.getElementById('registerBtn').textContent=isEn?'Register':'인플루언서 등록';
+  document.getElementById('infLabel').textContent=isEn?'Browse Influencers':'인플루언서 둘러보기';
+  document.getElementById('infSeeAll').textContent=isEn?'See all →':'전체보기 →';
+  document.getElementById('gongguLabel').textContent=isEn?'Live Group Buys':'지금 진행 중인 공구';
+  document.getElementById('gongguSeeAll').textContent=isEn?'See all →':'전체보기 →';
+  document.getElementById('footerDesc').textContent=isEn?'Influencer Group Buy Platform':'인플루언서 공동구매 모음 플랫폼';
+  document.getElementById('footerLinks').textContent=isEn?'Contact · Register · Terms · Privacy':'문의 · 인플루언서 등록 · 이용약관 · 개인정보처리방침';
+  document.querySelectorAll('[data-ko]').forEach(function(el){var v=el.getAttribute('data-'+lang);if(v)el.textContent=v;});
+  var at=document.querySelector('.itab.active');
+  var ko=at?at.getAttribute('data-ko'):'전체';
+  renderInf(ko==='전체'?INF:INF.filter(function(x){return x.cat===ko;}));
+  renderGonggu();
+}
+
+renderInf(INF);
+renderGonggu();
+</script>
+</body>
+</html>
